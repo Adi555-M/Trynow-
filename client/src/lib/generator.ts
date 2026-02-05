@@ -116,6 +116,21 @@ body {
 }
 .add-btn:hover { background: var(--primary); color: white; }
 
+/* Template Layouts */
+.template-modern .grid { grid-template-columns: 1fr; gap: 1rem; }
+.template-modern .product-card { flex-direction: row; align-items: center; gap: 1rem; }
+.template-modern .add-btn { width: auto; padding: 0.5rem 1rem; }
+
+.template-grid4 .grid { grid-template-columns: 1fr 1fr; }
+
+.template-minimalist .product-card { border: none; border-bottom: 1px solid #eee; border-radius: 0; box-shadow: none; padding: 1.5rem 0.5rem; }
+.template-minimalist .header { border-bottom: none; }
+
+.template-bold .header { background: var(--primary); color: white; }
+.template-bold .header h1 { color: white; }
+.template-bold .hero { border-radius: 0; transform: skewY(-2deg); margin: 2rem 0; padding: 4rem 1rem; }
+.template-bold .hero > * { transform: skewY(2deg); }
+
 .qty-control {
   display: flex;
   align-items: center;
@@ -208,16 +223,6 @@ body {
   font-size: 1rem;
   cursor: pointer;
 }
-
-.template-urban .product-card { border: none; background: #f9fafb; }
-.template-urban .add-btn { border-radius: 99px; }
-.template-daily .product-card { border: 1px solid #000; box-shadow: 4px 4px 0px 0px #000; }
-.template-pure { text-align: center; }
-.template-pure .product-card { border: none; box-shadow: none; border-bottom: 1px solid #e5e5e5; border-radius: 0; }
-.template-minimal .product-card { border: 1px solid #e5e5e5; box-shadow: none; }
-.template-classic .header { background: var(--primary); color: white; }
-.template-classic .header h1 { color: white; }
-.template-classic .header button { color: white; }
 `;
 
   const js = `
@@ -268,9 +273,11 @@ function renderProducts(searchTerm = '') {
     const card = document.createElement('div');
     card.className = 'product-card';
     card.innerHTML = \`
-      <div class="product-name">\${product.name}</div>
-      <div class="product-meta">\${product.unit}</div>
-      <div class="product-price">\${SHOP_CONFIG.details.currency}\${product.price}</div>
+      <div style="flex: 1">
+        <div class="product-name">\${product.name}</div>
+        <div class="product-meta">\${product.unit}</div>
+        <div class="product-price">\${SHOP_CONFIG.details.currency}\${product.price}</div>
+      </div>
       \${qty === 0 
         ? \`<button class="add-btn" onclick="addToCart('\${product.id}')">ADD</button>\`
         : \`<div class="qty-control">
