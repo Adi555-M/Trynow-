@@ -1,0 +1,267 @@
+
+
+🔹 MASTER PROMPT
+SIMPLE GROCERY WEBSITE BUILDER & HTML EXPORT PLATFORM
+(WhatsApp-Based Ordering, No Backend)
+
+
+1️⃣ PROJECT OVERVIEW (VERY CLEAR)
+Build a no-code website builder platform for small local grocery & vegetable shops.
+
+The platform must allow a shop owner to:
+
+Select a premium pre-built template
+Customize design, colors, fonts
+Add products with prices
+Configure WhatsApp ordering
+Preview the site live
+Generate and download complete HTML/CSS/JS code
+Deploy the website on any platform (GitHub Pages, Netlify, shared hosting, etc.)
+This is a static-site generator, not a SaaS with backend.
+
+
+2️⃣ WHO THIS IS FOR (IMPORTANT CONTEXT)
+Target users:
+
+Small vegetable sellers
+Kirana stores
+Home grocery sellers
+Non-technical shop owners
+They:
+
+Don’t want payments
+Don’t want SEO tools
+Don’t want dashboards
+Only want WhatsApp orders
+
+3️⃣ PLATFORM STRUCTURE (HIGH-LEVEL)
+The system has two sides:
+
+A) Builder Side (Owner Uses This)
+Runs in browser
+Used once or few times
+Generates site files
+B) Generated Website (Customer Uses This)
+Static HTML site
+Runs independently
+Uses localStorage only
+
+4️⃣ BUILDER SIDE — DETAILED REQUIREMENTS
+4.1 Builder Pages
+Builder must include these steps (wizard style):
+
+Template Selection
+Shop Details Setup
+Design Customization
+Product Management
+WhatsApp Setup
+Live Preview
+HTML Code Generation & Download
+
+4.2 TEMPLATE SYSTEM (PREMIUM QUALITY)
+Provide minimum 6 premium templates.
+
+Templates must feel:
+
+Clean
+Trustworthy
+Small-business friendly
+Classy but simple
+Template differences must include:
+Header layout (centered / left aligned)
+Product card design
+Button shape (rounded / pill / sharp)
+Spacing & typography
+Color balance
+⚠️ Templates must NOT be childish or flashy.
+
+Examples:
+
+“Fresh Market”
+“Green Basket”
+“Daily Needs”
+“Urban Veg”
+“Pure Local”
+“Simple Kirana”
+Each template must be:
+
+Fully responsive
+Mobile-first
+CSS-only
+
+4.3 DESIGN CUSTOMIZATION (OWNER PANEL)
+Owner can edit:
+
+Colors (use CSS variables):
+Primary color
+Secondary color
+Button color
+Text color
+Background color
+Style Controls:
+Font family (system fonts only)
+Border radius (small / medium / large)
+Card shadow (on/off)
+Button size (normal / large)
+Changes must:
+
+Reflect instantly in preview
+Update generated HTML code side-by-side
+
+4.4 SHOP DETAILS FORM
+Fields:
+
+Shop name
+Tagline
+Address
+Contact number
+Delivery hours
+WhatsApp number (default provided)
+All data stored in a JavaScript config object.
+
+
+4.5 PRODUCT MANAGEMENT SYSTEM
+Owner can:
+
+Add / edit / delete products
+Each product has:
+
+Product name
+Price per kg
+Category (optional)
+Availability toggle
+Rules:
+
+No images (use placeholders)
+Products shown in 2-column grid
+Sorted alphabetically by default
+
+5️⃣ GENERATED CUSTOMER WEBSITE — DETAILED
+5.1 PAGES REQUIRED
+The generated site must include:
+
+Home
+Pages (Menu Drawer)
+Orders
+Profile
+Contact
+
+5.2 HEADER & NAVIGATION
+Sticky header
+Left: Shop name
+Right:Home
+Pages (3-line icon)
+Orders
+Basket icon
+Basket icon:
+
+Shows item count
+Opens order summary
+
+5.3 PRODUCT DISPLAY (VERY IMPORTANT)
+2 items per row
+Card layout:
+Top section
+
+Bigger product name
+Bold price
+Highlighted background
+Soft shadow
+Bottom section
+
+Quantity selector (+ / –)
+Subtotal price
+
+5.4 CART & ORDER FLOW
+Add to cart
+Cart stored in localStorage
+Auto total calculation
+Order summary screen
+Confirm order → WhatsApp
+
+6️⃣ USER REGISTRATION (ONE TIME ONLY)
+Before first order: Ask:
+
+Name
+Mobile number
+Address
+Save in localStorage
+Never ask again
+
+Profile page:
+
+Edit details
+Save → WhatsApp message sent
+
+7️⃣ WHATSAPP INTEGRATION (CRITICAL)
+Trigger WhatsApp on:
+Registration submit
+Place order
+Profile update
+Contact form submit
+WhatsApp Message Format:
+Shop Name:
+Customer Name:
+Mobile:
+Address:
+
+Order Details:
+- Tomato – 2 kg – ₹80
+- Potato – 1 kg – ₹30
+
+Total: ₹110
+
+Delivery Note:
+
+
+8️⃣ EXPORT & HTML CODE GENERATION (NEW FEATURE)
+THIS IS CRITICAL
+After setup is complete, the builder must:
+
+Generate full HTML code dynamically
+Show code in a side panel (live)
+Allow download as ZIP
+Files:
+
+index.html
+style.css
+script.js
+Rules:
+
+All configuration embedded
+Uses localStorage
+No external dependencies
+Works offline
+User must be able to:
+
+Copy HTML
+Or download ZIP
+Deploy anywhere
+
+9️⃣ TECH CONSTRAINTS (STRICT)
+HTML + CSS + JavaScript ONLY
+No frameworks
+No backend
+No database
+No APIs
+Lightweight & fast
+
+🔟 UX & DESIGN PRINCIPLES
+Honest
+Simple
+No fake features
+No ads
+No clutter
+Built for trust
+
+🏁 FINAL RESULT
+End result must be a platform where:
+
+A shop owner:
+
+Selects template
+Sets colors & style
+Adds products
+Connects WhatsApp
+Downloads website HTML
+Deploys same day
