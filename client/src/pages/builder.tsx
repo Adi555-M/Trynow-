@@ -98,8 +98,8 @@ export default function BuilderPage() {
       <div className="w-[400px] flex flex-col border-r bg-background h-full shadow-xl z-10">
         <div className="p-4 border-b">
           <div className="flex items-center gap-2 mb-1">
-            <div className="w-8 h-8 rounded bg-primary flex items-center justify-center text-primary-foreground font-bold">G</div>
-            <h1 className="font-display font-bold text-xl">GroceryBuilder</h1>
+            <div className="w-8 h-8 rounded bg-primary flex items-center justify-center text-primary-foreground font-bold">Q</div>
+            <h1 className="font-display font-bold text-xl">QuickStore</h1>
           </div>
         </div>
 
