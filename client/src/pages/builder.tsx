@@ -40,6 +40,15 @@ export default function BuilderPage() {
     setConfig(prev => ({ ...prev, design: { ...prev.design, [key]: value } }));
   };
 
+  const handlePreviewClick = (tab: string) => {
+    setActiveTab(tab);
+    toast({
+      title: "Editing Mode",
+      description: `Switching to ${tab} settings...`,
+      duration: 2000,
+    });
+  };
+
   const addProduct = () => {
     const newProduct: Product = {
       id: Date.now().toString(),
@@ -67,10 +76,10 @@ export default function BuilderPage() {
   };
 
   const templates: { id: TemplateId | 'modern' | 'grid4' | 'minimalist' | 'bold'; name: string; description: string; color: string }[] = [
-    { id: 'modern', name: 'Modern Row', description: 'Single column layout with large product cards.', color: '#16a34a' },
-    { id: 'grid4', name: 'Classic Grid', description: 'Standard 2-column grid layout.', color: '#2563eb' },
-    { id: 'minimalist', name: 'Minimal List', description: 'Ultra-clean list view without cards.', color: '#1c1917' },
-    { id: 'bold', name: 'Bold Impact', description: 'Large typography and angled hero section.', color: '#dc2626' },
+    { id: 'modern', name: 'Modern Row', description: 'Premium single-column card layout.', color: '#16a34a' },
+    { id: 'grid4', name: 'Elite Grid', description: 'Balanced 2-column professional grid.', color: '#2563eb' },
+    { id: 'minimalist', name: 'Pure Minimal', description: 'High-end boutique list aesthetic.', color: '#1c1917' },
+    { id: 'bold', name: 'Impact Pro', description: 'Dynamic, high-energy brand layout.', color: '#dc2626' },
   ];
 
   const applyTemplate = (t: typeof templates[0]) => {
@@ -80,9 +89,9 @@ export default function BuilderPage() {
     } else if (t.id === 'grid4') {
       newDesign = { ...newDesign, primaryColor: '#2563eb', secondaryColor: '#eff6ff', borderRadius: 'medium', fontFamily: 'system', showShadows: true };
     } else if (t.id === 'minimalist') {
-      newDesign = { ...newDesign, primaryColor: '#1c1917', secondaryColor: '#f5f5f4', borderRadius: 'small', fontFamily: 'serif', showShadows: false };
+      newDesign = { ...newDesign, primaryColor: '#000000', secondaryColor: '#fafafa', borderRadius: 'small', fontFamily: 'serif', showShadows: false };
     } else if (t.id === 'bold') {
-      newDesign = { ...newDesign, primaryColor: '#dc2626', secondaryColor: '#fef2f2', borderRadius: 'none' as any, fontFamily: 'system', showShadows: true };
+      newDesign = { ...newDesign, primaryColor: '#7c3aed', secondaryColor: '#f5f3ff', borderRadius: 'large', fontFamily: 'system', showShadows: true };
     }
     setConfig(prev => ({ ...prev, template: t.id as TemplateId, design: newDesign }));
   };
@@ -192,26 +201,50 @@ export default function BuilderPage() {
           `}</style>
           
           <div className={`preview-root template-${config.template}`}>
-            <div className="header-bg p-4 flex justify-between items-center transition-colors">
+            <div 
+              className="header-bg p-4 flex justify-between items-center transition-colors cursor-pointer hover:ring-2 hover:ring-primary/30 rounded-t-lg"
+              onClick={() => handlePreviewClick('details')}
+            >
               <h1 className="font-bold">{config.details.name}</h1>
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div className="flex-1 overflow-y-auto bg-white">
-              <div className="hero-bg transition-all">
+              <div 
+                className="hero-bg transition-all cursor-pointer hover:ring-2 hover:ring-primary/30"
+                onClick={() => handlePreviewClick('details')}
+              >
                 <h2 className="font-bold text-lg">{config.details.tagline}</h2>
                 <p className="text-xs opacity-70">{config.details.address}</p>
               </div>
+              <div className="px-4 mb-4">
+                <div 
+                  className="w-full h-10 bg-gray-100 rounded-full flex items-center px-4 text-gray-400 text-sm cursor-pointer hover:bg-gray-200 transition-colors"
+                  onClick={() => handlePreviewClick('design')}
+                >
+                  Search products...
+                </div>
+              </div>
               <div className="grid">
                 {config.products.map(p => (
-                  <div key={p.id} className="product-card transition-all">
+                  <div 
+                    key={p.id} 
+                    className="product-card transition-all cursor-pointer hover:ring-2 hover:ring-primary/30 relative group"
+                    onClick={() => handlePreviewClick('products')}
+                  >
                     <div className="flex-1">
                       <div className="font-bold text-sm">{p.name}</div>
                       <div className="text-xs text-gray-500">{p.unit}</div>
                       <div className="text-primary font-bold mt-1">{config.details.currency}{p.price}</div>
                     </div>
-                    <Button variant="secondary" size="sm" className="mt-2 h-7 text-xs">ADD</Button>
+                    <Button variant="secondary" size="sm" className="mt-2 h-7 text-xs group-hover:bg-primary group-hover:text-white transition-colors">ADD</Button>
                   </div>
                 ))}
+              </div>
+              <div 
+                className="p-8 text-center cursor-pointer hover:bg-gray-50 mt-4 border-t border-dashed"
+                onClick={() => handlePreviewClick('templates')}
+              >
+                <p className="text-xs text-gray-400 italic">Try a different layout?</p>
               </div>
             </div>
           </div>

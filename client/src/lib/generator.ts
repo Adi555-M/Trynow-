@@ -7,9 +7,9 @@ export const getSingleFileHtml = (config: ShopConfig) => {
 :root {
   --primary: ${config.design.primaryColor};
   --secondary: ${config.design.secondaryColor};
-  --radius: ${config.design.borderRadius === 'small' ? '4px' : config.design.borderRadius === 'medium' ? '8px' : '16px'};
-  --shadow: ${config.design.showShadows ? '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)' : 'none'};
-  --font-main: ${config.design.fontFamily === 'serif' ? 'Georgia, serif' : config.design.fontFamily === 'mono' ? 'monospace' : 'system-ui, -apple-system, sans-serif'};
+  --radius: ${config.design.borderRadius === 'small' ? '8px' : config.design.borderRadius === 'medium' ? '12px' : '24px'};
+  --shadow: ${config.design.showShadows ? '0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05)' : 'none'};
+  --font-main: ${config.design.fontFamily === 'serif' ? '"Outfit", Georgia, serif' : config.design.fontFamily === 'mono' ? 'monospace' : '"Inter", system-ui, sans-serif'};
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,35 +39,40 @@ body {
 
 .header { 
   background: white; 
-  padding: 1rem; 
+  padding: 1.25rem 1rem; 
   position: sticky; 
   top: 0; 
   z-index: 10; 
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #f3f4f6;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-.header h1 { font-size: 1.25rem; color: var(--primary); }
+.header h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.025em; color: #111827; }
 
 .hero {
   background: var(--secondary);
-  padding: 2rem 1rem;
+  padding: 3.5rem 1.5rem;
   text-align: center;
   border-radius: var(--radius);
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
   position: relative;
   overflow: hidden;
 }
+.hero h2 { font-size: 1.875rem; font-weight: 800; color: #111827; margin-bottom: 0.5rem; }
+.hero p { font-size: 1rem; color: #4b5563; }
 
 .search-bar {
   width: 100%;
-  padding: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #f9fafb;
   border: 1px solid #e5e7eb;
-  border-radius: var(--radius);
-  margin-bottom: 1.5rem;
+  border-radius: 9999px;
+  margin-bottom: 2rem;
   font-size: 1rem;
+  transition: all 0.2s;
 }
+.search-bar:focus { outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 4px var(--secondary); }
 
 .category-filter {
   display: flex;
