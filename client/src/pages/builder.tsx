@@ -85,13 +85,13 @@ export default function BuilderPage() {
   const applyTemplate = (t: typeof templates[0]) => {
     let newDesign = { ...config.design };
     if (t.id === 'modern') {
-      newDesign = { ...newDesign, primaryColor: '#16a34a', secondaryColor: '#f0fdf4', borderRadius: 'large', fontFamily: 'system', showShadows: true };
+      newDesign = { ...newDesign, primaryColor: '#0f172a', secondaryColor: '#f8fafc', borderRadius: 'large', fontFamily: 'system', showShadows: true };
     } else if (t.id === 'grid4') {
-      newDesign = { ...newDesign, primaryColor: '#2563eb', secondaryColor: '#eff6ff', borderRadius: 'medium', fontFamily: 'system', showShadows: true };
+      newDesign = { ...newDesign, primaryColor: '#1e40af', secondaryColor: '#eff6ff', borderRadius: 'medium', fontFamily: 'system', showShadows: true };
     } else if (t.id === 'minimalist') {
-      newDesign = { ...newDesign, primaryColor: '#000000', secondaryColor: '#fafafa', borderRadius: 'small', fontFamily: 'serif', showShadows: false };
+      newDesign = { ...newDesign, primaryColor: '#000000', secondaryColor: '#ffffff', borderRadius: 'small', fontFamily: 'serif', showShadows: false };
     } else if (t.id === 'bold') {
-      newDesign = { ...newDesign, primaryColor: '#7c3aed', secondaryColor: '#f5f3ff', borderRadius: 'large', fontFamily: 'system', showShadows: true };
+      newDesign = { ...newDesign, primaryColor: '#4338ca', secondaryColor: '#eef2ff', borderRadius: 'large', fontFamily: 'system', showShadows: true };
     }
     setConfig(prev => ({ ...prev, template: t.id as TemplateId, design: newDesign }));
   };
