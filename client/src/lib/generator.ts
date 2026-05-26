@@ -49,10 +49,11 @@ body {
   justify-content: space-between;
   align-items: center;
 }
+.header-logo { max-height: 36px; width: auto; border-radius: 6px; object-fit: contain; }
 .header h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.025em; color: #111827; }
 
 .hero {
-  background: var(--secondary);
+  background: linear-gradient(135deg, var(--secondary) 0%, #ffffff 100%);
   padding: 4.5rem 1.5rem;
   text-align: center;
   border-radius: var(--radius);
@@ -445,7 +446,10 @@ init();
 <body class="template-${config.template}">
   <div class="container">
     <header class="header">
-      <h1 id="shop-name">Shop Name</h1>
+      <div class="flex items-center" style="gap: 0.75rem;">
+        ${config.details.logoUrl ? `<img src="${config.details.logoUrl}" alt="Logo" class="header-logo">` : ''}
+        <h1 id="shop-name">Shop Name</h1>
+      </div>
       <button class="text-primary">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -460,6 +464,9 @@ init();
     <input type="text" id="search-input" class="search-bar" placeholder="Search products...">
     <div id="categories" class="category-filter"></div>
     <div id="products-grid" class="grid"></div>
+    <div style="text-align: center; padding: 2rem 1rem 5rem; font-size: 0.85rem; color: #9ca3af;">
+      Made with <b style="color: var(--primary)">QuickStore</b>
+    </div>
   </div>
   <div id="cart-bar" class="cart-bar hidden">
     <div><div id="cart-count" class="font-bold">0 items</div><div class="text-sm text-white/80">View Cart</div></div>

@@ -14,6 +14,7 @@ export interface ShopDetails {
   phone: string;
   whatsapp: string; // The number for orders
   currency: string;
+  logoUrl: string;
 }
 
 export interface DesignConfig {
@@ -40,8 +41,9 @@ export const initialConfig: ShopConfig = {
     tagline: "Fresh groceries delivered to your door",
     address: "123 Market Street, City",
     phone: "",
-    whatsapp: "",
-    currency: "₹"
+    whatsapp: "1234567890",
+    currency: "₹",
+    logoUrl: ""
   },
   products: [
     { id: '1', name: 'Fresh Tomato', price: 40, unit: 'kg', category: 'Vegetables', inStock: true },

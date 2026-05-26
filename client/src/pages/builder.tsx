@@ -126,10 +126,11 @@ export default function BuilderPage() {
           <ScrollArea className="flex-1">
             <div className="p-4 space-y-6">
               <TabsContent value="details" className="space-y-4 m-0">
+                <div className="space-y-2"><Label>Store Logo (Image URL)</Label><Input placeholder="https://..." value={config.details.logoUrl || ''} onChange={e => updateDetails('logoUrl', e.target.value)} /></div>
                 <div className="space-y-2"><Label>Shop Name</Label><Input value={config.details.name} onChange={e => updateDetails('name', e.target.value)} /></div>
                 <div className="space-y-2"><Label>Tagline</Label><Input value={config.details.tagline} onChange={e => updateDetails('tagline', e.target.value)} /></div>
                 <div className="space-y-2"><Label>Address</Label><Textarea value={config.details.address} onChange={e => updateDetails('address', e.target.value)} /></div>
-                <div className="space-y-2"><Label>WhatsApp Number</Label><Input value={config.details.whatsapp} onChange={e => updateDetails('whatsapp', e.target.value)} /></div>
+                <div className="space-y-2"><Label>WhatsApp Number</Label><Input placeholder="e.g. 1234567890" value={config.details.whatsapp} onChange={e => updateDetails('whatsapp', e.target.value)} /></div>
               </TabsContent>
 
               <TabsContent value="templates" className="space-y-4 m-0">
@@ -205,12 +206,16 @@ export default function BuilderPage() {
               className="header-bg p-4 flex justify-between items-center transition-colors cursor-pointer hover:ring-2 hover:ring-primary/30 rounded-t-lg"
               onClick={() => handlePreviewClick('details')}
             >
-              <h1 className="font-bold">{config.details.name}</h1>
+              <div className="flex items-center gap-2">
+                {config.details.logoUrl && <img src={config.details.logoUrl} alt="Logo" className="h-8 w-auto rounded-md object-contain" />}
+                <h1 className="font-bold">{config.details.name}</h1>
+              </div>
               <ShoppingBag className="w-5 h-5" />
             </div>
-            <div className="flex-1 overflow-y-auto bg-white">
+            <div className="flex-1 overflow-y-auto bg-white pb-20">
               <div 
                 className="hero-bg transition-all cursor-pointer hover:ring-2 hover:ring-primary/30"
+                style={{ background: `linear-gradient(135deg, ${config.design.secondaryColor} 0%, #ffffff 100%)` }}
                 onClick={() => handlePreviewClick('details')}
               >
                 <h2 className="font-bold text-lg">{config.details.tagline}</h2>
@@ -245,6 +250,9 @@ export default function BuilderPage() {
                 onClick={() => handlePreviewClick('templates')}
               >
                 <p className="text-xs text-gray-400 italic">Try a different layout?</p>
+              </div>
+              <div className="py-6 text-center text-[10px] text-gray-400">
+                Made with <span className="font-bold" style={{ color: config.design.primaryColor }}>QuickStore</span>
               </div>
             </div>
           </div>
